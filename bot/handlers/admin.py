@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from decimal import Decimal, InvalidOperation
+
 import contextlib
 
 from aiogram import F, Router
@@ -73,10 +75,10 @@ async def price(call: CallbackQuery, state: FSMContext) -> None:
 @router.message(PriceInput.price, F.text)
 async def price_input(message: Message, db: Database, seller: Seller, cfg: Config, state: FSMContext) -> None:
     try:
-        value = float(message.text.replace(",", "."))
-    except ValueError:
-        value = 0
-    if not 0.5 <= value <= 10:
+        value = Decimal((message.text or "").strip().replace(",", "."))
+    except InvalidOperation:
+        value = Decimal(0)
+    if not value.is_finite() or not Decimal("0.5") <= value <= Decimal("10"):
         await message.answer(texts.BAD_PRICE)
         return
     await state.clear()

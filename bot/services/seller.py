@@ -32,6 +32,11 @@ log = logging.getLogger(__name__)
 MAX_ATTEMPTS = 3
 
 
+def quote(stars: int, rate: Decimal) -> int:
+    """Price in whole rubles, rounded up."""
+    return max(1, math.ceil(Decimal(stars) * rate))
+
+
 class SellError(Exception):
     """Shown to the user as is."""
 
@@ -45,11 +50,12 @@ class Seller:
         self.wake = asyncio.Event()
 
     # ---- pricing & settings --------------------------------------------------------
-    async def price(self) -> float:
-        return float(await self.db.get_setting("price", str(self.cfg.star_price_rub)))
+    async def price(self) -> Decimal:
+        """Rate per star in rubles. Decimal, never float: 0.56 * 2500 in float is 1400.0000000000002 → ceil 1401."""
+        return Decimal(await self.db.get_setting("price", str(self.cfg.star_price_rub)))
 
     async def quote(self, stars: int) -> int:
-        return max(1, math.ceil(stars * await self.price()))
+        return quote(stars, await self.price())
 
     async def sales_on(self) -> bool:
         return await self.db.get_setting("sales", "1") == "1"
@@ -118,7 +124,7 @@ class Seller:
             if order["method"] == "sbp" and self.platega and order["external_id"]:
                 st = await self.platega.status(order["external_id"])
                 ok = (st["status"] == "CONFIRMED" and st["amount"] is not None
-                      and abs(float(st["amount"]) - order["price_rub"]) < 0.01)
+                      and Decimal(str(st["amount"])) == Decimal(order["price_rub"]))
                 if st["status"] == "CONFIRMED" and not ok:
                     await self.alert(texts.admin_mismatch(order, st))
                 if st["status"] in ("CANCELED", "CHARGEBACKED") and order["status"] == "pending":
@@ -126,7 +132,7 @@ class Seller:
             elif order["method"] == "crypto" and self.crypto and order["external_id"]:
                 inv = await self.crypto.get_invoice(int(order["external_id"]))
                 ok = bool(inv and inv.status == "paid" and inv.payload == ref
-                          and (inv.fiat or "RUB") == "RUB" and Decimal(inv.amount) == Decimal(order["price_rub"]))
+                          and (inv.fiat or "RUB") == "RUB" and Decimal(str(inv.amount)) == Decimal(order["price_rub"]))
                 if inv and inv.status == "paid" and not ok:
                     await self.alert(texts.admin_mismatch(order, {"amount": inv.amount, "currency": inv.fiat}))
             else:

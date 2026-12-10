@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from decimal import Decimal
+
 from datetime import datetime
 from html import escape
 from typing import Any
@@ -11,8 +13,9 @@ def h(t: Any) -> str:
     return escape(str(t or ""), quote=False)
 
 
-def rub(n: float) -> str:
-    return f"{n:,.0f} ₽".replace(",", " ") if float(n).is_integer() else f"{n:,.2f} ₽".replace(",", " ")
+def rub(n) -> str:
+    n = Decimal(str(n))
+    return (f"{n:,.0f} ₽" if n == n.to_integral_value() else f"{n:,.2f} ₽").replace(",", " ")
 
 
 def stars(n: int) -> str:

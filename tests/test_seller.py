@@ -259,3 +259,19 @@ class BalanceTest(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class MoneyTest(unittest.TestCase):
+    def test_quote_has_no_float_overcharge(self):
+        from decimal import Decimal
+        from bot.services.seller import quote
+        self.assertEqual(quote(2500, Decimal("0.56")), 1400)     # float gave 1401
+        self.assertEqual(quote(100, Decimal("0.55")), 55)        # float gave 56
+        self.assertEqual(quote(3, Decimal("1.39")), 5)           # real rounding up still works
+        self.assertEqual(quote(1, Decimal("0.5")), 1)
+
+    def test_rub_format(self):
+        from decimal import Decimal
+        from bot.texts import rub
+        self.assertEqual(rub(Decimal("1.5")), "1.50 ₽")
+        self.assertEqual(rub(1400), "1 400 ₽")

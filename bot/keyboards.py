@@ -30,8 +30,9 @@ def recipient(username: str | None) -> Kb:
     return markup(*rows)
 
 
-def amounts(packages: tuple[int, ...], price: float) -> Kb:
-    btns = [btn(f"{p} ⭐ · {math.ceil(p * price)} ₽", None, callback_data=f"amt:{p}") for p in packages]
+def amounts(packages: tuple[int, ...], price) -> Kb:
+    from bot.services.seller import quote
+    btns = [btn(f"{p} ⭐ · {quote(p, price)} ₽", None, callback_data=f"amt:{p}") for p in packages]
     rows = [btns[i:i + 2] for i in range(0, len(btns), 2)]
     rows.append([btn("Своё количество", "✏️", callback_data="amt:custom")])
     rows.append([btn("Другой получатель", "⬅️", callback_data="buy")])
