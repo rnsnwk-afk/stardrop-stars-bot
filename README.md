@@ -99,3 +99,7 @@ bot/
   handlers/admin.py      админ-панель
   texts.py, keyboards.py, ui.py
 ```
+
+---
+
+<p align="center">Автор: <b>severom</b> · нужен похожий бот? Пишите в Telegram <a href="https://t.me/cunemu"><b>@cunemu</b></a></p>
