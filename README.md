@@ -1,22 +1,26 @@
-<div align="center">
+<p align="center">
+  <picture>
+    <source media="(max-width: 576px)" srcset="docs/readme/compact.svg">
+    <img src="docs/readme/cover.svg" width="100%" alt="StarDrop — Доставка Telegram Stars">
+  </picture>
+</p>
 
-# StarDrop
+<p align="center">
+  <a href="https://t.me/StarDropDemo3770bot"><img src="docs/readme/demo-gold.svg" alt="Демо" width="105"></a> &nbsp;
+  <a href="#start"><img src="docs/readme/start.svg" alt="Запуск" width="112"></a>
+</p>
 
-**Автопродажа звёзд Telegram через Fragment: оплата СБП и CryptoBot, доставка за 1–2 минуты.**
+<p align="center"><strong>Автопродажа звёзд Telegram через Fragment: оплата СБП и CryptoBot, доставка за 1–2 минуты.</strong></p>
 
-[![tests](https://github.com/rnsnwk-afk/stardrop-stars-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/stardrop-stars-bot/actions/workflows/tests.yml) ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white) ![aiogram](https://img.shields.io/badge/aiogram-3.x-2CA5E0?logo=telegram&logoColor=white) ![Telegram Stars](https://img.shields.io/badge/оплата-Telegram%20Stars-F5B700) ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white) ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-
-</div>
-
-<p align="center"><a href="https://t.me/StarDropDemo3770bot"><img src="https://img.shields.io/badge/Живое_демо-@StarDropDemo3770bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="демо"></a></p>
+<p align="center"><sub>Python · aiogram 3 · Telegram Stars · SQLite · <a href="LICENSE">MIT</a></sub></p>
 
 <p align="center"><b>Попробовать:</b> <a href="https://t.me/StarDropDemo3770bot">@StarDropDemo3770bot</a>. Пройди покупку до счёта. Оплата в демо-режиме, звёзды не отправляются.</p>
 
-## Как выглядит
+## <a><img src="docs/readme/star.svg" width="35" alt="" align="absmiddle"></a>Как выглядит
 
 <p align="center"><img src="docs/chat.png" width="380" alt="чат с ботом"></p>
 
-## Описание
+## <a><img src="docs/readme/star.svg" width="35" alt="" align="absmiddle"></a>Описание
 
 Бот принимает оплату в рублях (СБП через **Platega**) или криптой (**CryptoBot**), сам покупает звёзды на **fragment.com** с твоего TON-кошелька и отправляет их покупателю или его другу по @username. Написан на **aiogram 3**.
 
@@ -60,7 +64,9 @@
 
 Отправка идёт строго по одной: один кошелёк — один `seqno`, переводы не конфликтуют.
 
-## Запуск
+<a id="start"></a>
+
+## <a><img src="docs/readme/terminal.svg" width="35" alt="" align="absmiddle"></a>Запуск
 
 ```bash
 pip install -r requirements.txt
@@ -79,7 +85,7 @@ python -m bot.main          # по умолчанию STARS_MODE=demo
 
 > Сид-фразу и cookies нельзя коммитить и никому передавать: `.env` уже в `.gitignore`.
 
-## Тесты
+## <a><img src="docs/readme/check.svg" width="35" alt="" align="absmiddle"></a>Тесты
 
 ```bash
 python -m unittest -v tests.test_seller   # 17 офлайн-тестов денежной логики
@@ -102,4 +108,8 @@ bot/
 
 ---
 
-<p align="center">Автор: <b>severom</b> · нужен похожий бот? Пишите в Telegram <a href="https://t.me/cunemu"><b>@cunemu</b></a></p>
+<p align="center">
+  <a href="https://t.me/cunemu"><img src="docs/readme/dm-gold.svg" alt="Написать в Telegram" width="222"></a>
+</p>
+
+[![tests](https://github.com/rnsnwk-afk/stardrop-stars-bot/actions/workflows/tests.yml/badge.svg)](https://github.com/rnsnwk-afk/stardrop-stars-bot/actions/workflows/tests.yml) · [Портфолио severom](https://github.com/rnsnwk-afk) · [Лицензия](LICENSE)
